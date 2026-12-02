@@ -48,4 +48,15 @@ pyautogui.click(1200, 950)
 
 reply = generate_reply(copied_text)
 
-print("AI Reply:", reply)
+pyperclip.copy(reply)
+
+
+pyautogui.click(1074, 962)
+time.sleep(1)
+
+
+pyautogui.hotkey('ctrl', 'v')
+time.sleep(1)
+
+
+pyautogui.press('enter')

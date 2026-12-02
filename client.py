@@ -1,61 +1,58 @@
 import os
-from openai import OpenAI, BadRequestError, APIError
+from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
-
-if not api_key:
-    raise ValueError("XAI_API_KEY not found in .env file")
-
+# Initialize Groq client
 client = OpenAI(
-    api_key=api_key,
-    base_url="https://api.x.ai/v1"
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1"
 )
+
 
 def generate_reply(message):
 
     try:
-        response = client.responses.create(
-            model="grok-4.7",
-            input=[
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[
                 {
                     "role": "system",
                     "content": """
                     You are Ayush, a real person chatting with friends on WhatsApp.
 
+                    Your personality:
+                    - Your name is Ayush.
                     - Reply naturally and casually.
                     - Keep messages short and meaningful.
                     - Understand Hindi, English and Hinglish.
                     - Use emojis occasionally.
                     - Match the other person's communication style.
-                    - Never use robotic language.
+                    - Avoid robotic language.
+                    - Don't give unnecessarily long explanations.
+                    - Never pretend to know things you haven't been told.
                     """
                 },
                 {
                     "role": "user",
                     "content": message
                 }
-            ]
+            ],
+            temperature=0.7,
+            max_tokens=300
         )
 
-        return response.output_text
+        return response.choices[0].message.content
 
-    except BadRequestError as e:
-        print("Grok Bad Request Error:")
-        print(e.response.text)
-        return None
-
-    except APIError as e:
-        print("Grok API Error:")
-        print(e)
+    except Exception as e:
+        print("Groq API Error:", e)
         return None
 
 
 if __name__ == "__main__":
 
-    message = input("Enter message: ")
+    message = input("Enter WhatsApp Message: ")
 
     reply = generate_reply(message)
 
