@@ -16,7 +16,7 @@ if not windows:
 
 
 
-def is_last_message_from_sender(chat_log, sender_name="Abhi Buddy"):
+def is_last_message_from_sender(chat_log, sender_name="avneesh"):
     # Find all message headers like: [5:41 pm, 2/12/2026] Abhi Buddy:
     senders = re.findall(r'\[\d{1,2}:\d{2}\s*[ap]m,\s*\d{1,2}/\d{1,2}/\d{4}\]\s*(.*?):', chat_log, re.IGNORECASE)
     
